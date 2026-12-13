@@ -85,5 +85,78 @@ footer{padding:30px;text-align:center;border-top:1px solid #293c57;color:#aab5c5
 <p>© 2026 ASF Trader</p>
 <p>Educational demo only. No real trading, funding or payouts.</p>
 </footer>
+
+<!-- ASF TRADER AUTH BUTTONS -->
+<div id="auth-buttons" style="position:fixed;top:15px;right:15px;z-index:9999;display:flex;gap:8px">
+  <button onclick="showAuth('login')" style="padding:10px 16px;background:#d9b45b;color:#080d18;border:0;border-radius:6px;font-weight:bold">Login</button>
+  <button onclick="showAuth('signup')" style="padding:10px 16px;background:#fff;color:#080d18;border:0;border-radius:6px;font-weight:bold">Sign Up</button>
+</div>
+
+<div id="auth-box" style="display:none;position:fixed;inset:0;background:#000c;z-index:10000;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#142136;padding:25px;border-radius:12px;width:100%;max-width:350px;color:white">
+    <button onclick="closeAuth()" style="float:right">✕</button>
+    <h2 id="auth-title">Login</h2>
+    <input id="auth-email" type="email" placeholder="Email" style="width:100%;padding:12px;margin:10px 0;box-sizing:border-box">
+    <input id="auth-password" type="password" placeholder="Password" style="width:100%;padding:12px;margin:10px 0;box-sizing:border-box">
+    <button id="auth-submit" onclick="submitAuth()" style="width:100%;padding:13px;background:#d9b45b;border:0;font-weight:bold">Login</button>
+    <p id="auth-message"></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = https://pulbigtnmtmnqitnwzkq.supabase.co/rest/v1/
+const SUPABASE_KEY = sb_publishable_MpsfuxaDGUIA7A72D4sf-g_rTru4Kj-
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let authMode = "login";
+
+function showAuth(mode) {
+  authMode = mode;
+  document.getElementById("auth-title").textContent =
+    mode === "login" ? "Login to ASF Trader" : "Create Account";
+  document.getElementById("auth-submit").textContent =
+    mode === "login" ? "Login" : "Sign Up";
+  document.getElementById("auth-message").textContent = "";
+  document.getElementById("auth-box").style.display = "flex";
+}
+
+function closeAuth() {
+  document.getElementById("auth-box").style.display = "none";
+}
+
+async function submitAuth() {
+  const email = document.getElementById("auth-email").value.trim();
+  const password = document.getElementById("auth-password").value;
+  const message = document.getElementById("auth-message");
+
+  if (!email || password.length < 6) {
+    message.textContent = "Enter email and password (minimum 6 characters).";
+    return;
+  }
+
+  message.textContent = "Please wait...";
+
+  try {
+    const result = authMode === "signup"
+      ? await supabaseClient.auth.signUp({ email, password })
+      : await supabaseClient.auth.signInWithPassword({ email, password });
+
+    if (result.error) throw result.error;
+
+    message.textContent = authMode === "signup"
+      ? "Account created! Check your email for confirmation."
+      : "Login successful!";
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+</script>
+
 </body>
 </html>
