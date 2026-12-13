@@ -696,5 +696,164 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
  
+<style>
+#challenge-details {
+  display: none;
+  min-height: 80vh;
+  padding: 35px 18px;
+  color: white;
+  background: #080d18;
+}
+.details-box {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 28px;
+  background: #111b2b;
+  border: 1px solid #c9a64c;
+  border-radius: 15px;
+}
+.details-box h2 {
+  color: #e7c15c;
+  text-align: center;
+}
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #293449;
+}
+.detail-btn {
+  width: 100%;
+  padding: 15px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #e7c15c;
+  color: #111;
+  font-weight: bold;
+  cursor: pointer;
+}
+.back-btn {
+  background: #293449;
+  color: white;
+}
+</style>
+
+<section id="challenge-details">
+  <div class="details-box">
+    <button class="detail-btn back-btn"
+      onclick="closeChallengeDetails()">
+      ← Back to Challenges
+    </button>
+
+    <h2>CHALLENGE DETAILS</h2>
+
+    <div class="detail-row">
+      <span>Account Size</span>
+      <strong id="detail-size">$10,000</strong>
+    </div>
+
+    <div class="detail-row">
+      <span>Challenge Fee</span>
+      <strong id="detail-price">$69</strong>
+    </div>
+
+    <div class="detail-row">
+      <span>Profit Target</span>
+      <strong>8%</strong>
+    </div>
+
+    <div class="detail-row">
+      <span>Daily Loss Limit</span>
+      <strong>5%</strong>
+    </div>
+
+    <div class="detail-row">
+      <span>Maximum Loss</span>
+      <strong>10%</strong>
+    </div>
+
+    <h2>TRADING PHASES</h2>
+
+    <div class="detail-row">
+      <span>Phase 1</span>
+      <strong>8% Target</strong>
+    </div>
+
+    <div class="detail-row">
+      <span>Phase 2</span>
+      <strong>5% Target</strong>
+    </div>
+
+    <p style="text-align:center;color:#aaa">
+      Complete both phases to qualify for the
+      demo funded stage. Rules are subject to final setup.
+    </p>
+
+    <button class="detail-btn" onclick="continueChallenge()">
+      CONTINUE
+    </button>
+  </div>
+</section>
+
+<script>
+(function() {
+  let selectedSize = "$10,000";
+  let selectedPrice = "$69";
+
+  window.closeChallengeDetails = function() {
+    document.getElementById("challenge-details").style.display = "none";
+    document.getElementById("challenges").style.display = "";
+    window.scrollTo(0, 0);
+  };
+
+  window.continueChallenge = function() {
+    alert("Next step: Order Summary will be added next.");
+  };
+
+  function openDetails(size, price) {
+    selectedSize = size;
+    selectedPrice = price;
+
+    document.getElementById("detail-size").textContent = size;
+    document.getElementById("detail-price").textContent = price;
+
+    document.getElementById("challenges").style.display = "none";
+    document.getElementById("challenge-details").style.display = "block";
+    window.scrollTo(0, 0);
+  }
+
+  function setupButtons() {
+    const cards = document.querySelectorAll("#challenges .card");
+
+    cards.forEach(function(card) {
+      const heading = card.querySelector("h3");
+      const button = card.querySelector("button");
+
+      if (!heading || !button) return;
+
+      const size = heading.textContent.trim();
+      let price = "$29";
+
+      if (size.includes("10,000")) price = "$69";
+      if (size.includes("25,000")) price = "$169";
+
+      button.removeAttribute("onclick");
+      button.addEventListener("click", function(event) {
+        event.preventDefault();
+        openDetails(size, price);
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupButtons);
+  } else {
+    setupButtons();
+  }
+})();
+</script>
+ 
 </body>
 </html>
