@@ -855,5 +855,33 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 </script>
  
+<style>
+body.challenge-page #dashboard,
+body.challenge-page #home,
+body.challenge-page #about {
+  display: none !important;
+}
+</style>
+
+<script>
+(function () {
+  const details = document.getElementById("challenge-details");
+
+  if (!details) return;
+
+  function updatePage() {
+    const isOpen = getComputedStyle(details).display !== "none";
+    document.body.classList.toggle("challenge-page", isOpen);
+  }
+
+  new MutationObserver(updatePage).observe(details, {
+    attributes: true,
+    attributeFilter: ["style", "class"]
+  });
+
+  updatePage();
+})();
+</script>
+ 
 </body>
 </html>
