@@ -23,6 +23,7 @@ button,.btn{
  cursor:pointer;border:0;border-radius:6px;
  padding:12px 18px;font-weight:bold
 }
+button:disabled{opacity:.6;cursor:not-allowed}
 .gold{background:#d9b45b;color:#080d18}
 .white{background:white;color:#080d18}
 .hero{
@@ -54,7 +55,8 @@ footer{
 }
 .auth-card{
  background:#142136;padding:25px;border-radius:12px;
- width:100%;max-width:380px
+ width:100%;max-width:380px;max-height:90vh;
+ overflow-y:auto
 }
 input{
  width:100%;padding:13px;margin:9px 0;
@@ -62,7 +64,13 @@ input{
  background:#fff;color:#111;font-size:16px
 }
 #auth-submit{width:100%;margin-top:10px}
-#auth-message{font-size:14px;line-height:1.5}
+#auth-message{
+ font-size:14px;line-height:1.5;
+ font-weight:bold;margin-top:12px;
+}
+#auth-message.error{color:#ff3333!important}
+#auth-message.success{color:#27e88b!important}
+#auth-message.info{color:#ffffff!important}
 #dashboard{display:none}
 #user-actions{display:none;gap:8px;align-items:center}
 .muted{color:#b6c1d0;overflow-wrap:anywhere}
@@ -172,7 +180,7 @@ a{color:#d9b45b}
   <button id="auth-submit" class="gold"
    onclick="submitAuth()">Login</button>
 
-  <p id="auth-message"></p>
+  <p id="auth-message" role="status" aria-live="polite"></p>
 
   <p><a href="#" onclick="forgotPassword();return false">
    Forgot Password?
@@ -184,12 +192,10 @@ a{color:#d9b45b}
  </div>
 </div>
 
-<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
 <script>
-// Your Firebase Configuration
 const firebaseConfig = {
  apiKey: "AIzaSyB3sLhBJw7BHd_OOjLwFqkVrG5naw84LT0",
  authDomain: "asf-trader.firebaseapp.com",
@@ -205,17 +211,23 @@ const auth = firebase.auth();
 
 let authMode = "login";
 
+function showMessage(text,type="info"){
+ const message=document.getElementById("auth-message");
+ message.textContent=text;
+ message.className=type;
+}
+
 function showAuth(mode){
- authMode = mode;
+ authMode=mode;
  document.getElementById("auth-box").style.display="flex";
- document.getElementById("auth-title").textContent =
-  mode==="login" ? "Login to ASF Trader" : "Create Account";
- document.getElementById("auth-submit").textContent =
-  mode==="login" ? "Login" : "Sign Up";
- document.getElementById("auth-name").style.display =
-  mode==="signup" ? "block" : "none";
+ document.getElementById("auth-title").textContent=
+  mode==="login"?"Login to ASF Trader":"Create Account";
+ document.getElementById("auth-submit").textContent=
+  mode==="login"?"Login":"Sign Up";
+ document.getElementById("auth-name").style.display=
+  mode==="signup"?"block":"none";
  document.getElementById("auth-password").value="";
- document.getElementById("auth-message").textContent="";
+ showMessage("");
 }
 
 function closeAuth(){
@@ -226,38 +238,55 @@ async function submitAuth(){
  const name=document.getElementById("auth-name").value.trim();
  const email=document.getElementById("auth-email").value.trim();
  const password=document.getElementById("auth-password").value;
- const message=document.getElementById("auth-message");
  const submit=document.getElementById("auth-submit");
 
  if(!email || password.length<6){
-  message.textContent="Enter a valid email and password of at least 6 characters.";
+  showMessage("Enter a valid email and password of at least 6 characters.","error");
   return;
  }
+
  if(authMode==="signup" && !name){
-  message.textContent="Please enter your full name.";
+  showMessage("Please enter your full name.","error");
   return;
  }
 
  submit.disabled=true;
- message.textContent="Please wait...";
+ showMessage("Please wait...","info");
 
  try{
   if(authMode==="signup"){
    const result=await auth.createUserWithEmailAndPassword(email,password);
    await result.user.updateProfile({displayName:name});
+
    try{
     await result.user.sendEmailVerification();
-    message.textContent="Account created! Verification email sent.";
+    showMessage("Account created! Verification email sent.","success");
    }catch(e){
-    message.textContent="Account created. You can request email verification from Dashboard.";
+    showMessage("Account created. You can request verification from Dashboard.","success");
    }
+
+   setTimeout(closeAuth,1800);
+
   }else{
    await auth.signInWithEmailAndPassword(email,password);
-   message.textContent="Login successful!";
+   showMessage("Login successful!","success");
+   setTimeout(closeAuth,1000);
   }
-  closeAuth();
+
  }catch(error){
-  message.textContent=error.message;
+  const errors={
+   "auth/invalid-email":"Please enter a valid email address.",
+   "auth/user-not-found":"No account found with this email.",
+   "auth/wrong-password":"Incorrect password. Please try again.",
+   "auth/invalid-credential":"Incorrect email or password.",
+   "auth/email-already-in-use":"This email is already registered.",
+   "auth/weak-password":"Password must be at least 6 characters.",
+   "auth/too-many-requests":"Too many attempts. Please try again later.",
+   "auth/network-request-failed":"Network error. Check your internet."
+  };
+
+  showMessage(errors[error.code] || "Error: "+error.message,"error");
+
  }finally{
   submit.disabled=false;
  }
@@ -265,33 +294,38 @@ async function submitAuth(){
 
 async function forgotPassword(){
  const email=document.getElementById("auth-email").value.trim();
- const message=document.getElementById("auth-message");
+
  if(!email){
-  message.textContent="First enter your email address.";
+  showMessage("First enter your email address.","error");
   return;
  }
+
  try{
   await auth.sendPasswordResetEmail(email);
-  message.textContent="Password reset email sent. Check your inbox.";
+  showMessage("Password reset email sent. Check your inbox.","success");
  }catch(error){
-  message.textContent=error.message;
+  showMessage(error.message,"error");
  }
 }
 
 auth.onAuthStateChanged(user=>{
  const loggedIn=!!user;
+
  document.getElementById("auth-buttons").style.display=
   loggedIn?"none":"flex";
+
  document.getElementById("user-actions").style.display=
   loggedIn?"flex":"none";
 
  if(user){
   document.getElementById("profile-name").textContent=
    user.displayName || "ASF Trader User";
+
   document.getElementById("profile-email").textContent=user.email;
   document.getElementById("profile-uid").textContent=user.uid;
+
   document.getElementById("verification-status").textContent=
-   user.emailVerified ? "Email Verified ✓" : "Email Not Verified";
+   user.emailVerified?"Email Verified ✓":"Email Not Verified";
  }else{
   document.getElementById("dashboard").style.display="none";
  }
@@ -314,6 +348,7 @@ function requireLogin(){
 async function sendVerification(){
  const user=auth.currentUser;
  if(!user)return;
+
  try{
   await user.sendEmailVerification();
   alert("Verification email sent. Check your inbox.");
@@ -325,6 +360,7 @@ async function sendVerification(){
 async function logout(){
  try{
   await auth.signOut();
+  document.getElementById("auth-box").style.display="none";
   window.scrollTo({top:0,behavior:"smooth"});
  }catch(error){
   alert(error.message);
