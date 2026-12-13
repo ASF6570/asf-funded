@@ -3,158 +3,332 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASF Trader - Prop Trading</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASF TRADER</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
-header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;background:#101a2b}
+body{
+ margin:0;background:#080d18;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ padding:20px 5%;background:#101a2b;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:12px
+}
 .logo{font-size:23px;font-weight:bold;color:#d9b45b}
-nav a{color:white;text-decoration:none;margin-left:12px;font-size:13px}
-.hero{text-align:center;padding:85px 18px;background:linear-gradient(140deg,#172b45,#080d18)}
+nav a{color:white;text-decoration:none;margin:8px}
+button,.btn{
+ cursor:pointer;border:0;border-radius:6px;
+ padding:12px 18px;font-weight:bold
+}
+.gold{background:#d9b45b;color:#080d18}
+.white{background:white;color:#080d18}
+.hero{
+ text-align:center;padding:75px 15px;
+ background:linear-gradient(140deg,#172b45,#080d18)
+}
 .hero small{color:#d9b45b;letter-spacing:2px}
-h1{font-size:42px;margin:22px 0}
-h1 span{color:#d9b45b}
-.hero p{color:#b6c1d0;line-height:1.7}
-.btn{display:inline-block;background:#d9b45b;color:#101827;padding:14px 22px;margin:15px 5px;border-radius:5px;text-decoration:none;font-weight:bold}
-section{padding:55px 6%;text-align:center}
-h2{font-size:28px}
-.sub{color:#aab5c5;margin-bottom:30px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:#142136;border:1px solid #293c57;padding:25px;border-radius:10px}
+h1{font-size:38px}
+h1 span,h2{color:#d9b45b}
+section{padding:45px 6%;text-align:center}
+.cards,.features{
+ display:grid;grid-template-columns:
+ repeat(auto-fit,minmax(210px,1fr));gap:18px
+}
+.card,.feature,.dashboard{
+ background:#142136;border:1px solid #293c57;
+ padding:25px;border-radius:10px
+}
+.card p,.feature p{color:#b6c1d0;line-height:2}
 .card h3{color:#d9b45b;font-size:25px}
-.card p{color:#b6c1d0;line-height:2}
-.card button{background:#d9b45b;border:0;padding:12px;width:100%;font-weight:bold;border-radius:5px}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
-.feature{background:#142136;padding:25px;border-radius:8px}
-.feature p{color:#aab5c5}
-footer{padding:30px;text-align:center;border-top:1px solid #293c57;color:#aab5c5;font-size:13px}
-@media(max-width:500px){h1{font-size:34px}nav a{margin-left:7px}}
+footer{
+ padding:25px;text-align:center;
+ border-top:1px solid #293c57;color:#aab5c5
+}
+#auth-box{
+ display:none;position:fixed;inset:0;
+ background:#000c;z-index:1000;
+ align-items:center;justify-content:center;padding:15px
+}
+.auth-card{
+ background:#142136;padding:25px;border-radius:12px;
+ width:100%;max-width:380px
+}
+input{
+ width:100%;padding:13px;margin:9px 0;
+ border:1px solid #526078;border-radius:5px;
+ background:#fff;color:#111;font-size:16px
+}
+#auth-submit{width:100%;margin-top:10px}
+#auth-message{font-size:14px;line-height:1.5}
+#dashboard{display:none}
+#user-actions{display:none;gap:8px;align-items:center}
+.muted{color:#b6c1d0;overflow-wrap:anywhere}
+a{color:#d9b45b}
+@media(max-width:500px){
+ h1{font-size:30px}
+ header{justify-content:center}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">ASF TRADER</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#challenges">Challenges</a>
-<a href="#about">About</a>
-</nav>
+ <div class="logo">ASF TRADER</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#challenges">Challenges</a>
+  <a href="#about">About</a>
+ </nav>
+
+ <div id="auth-buttons">
+  <button class="gold" onclick="showAuth('login')">Login</button>
+  <button class="white" onclick="showAuth('signup')">Sign Up</button>
+ </div>
+
+ <div id="user-actions">
+  <button class="gold" onclick="openDashboard()">Dashboard</button>
+  <button class="white" onclick="logout()">Logout</button>
+ </div>
 </header>
 
 <div class="hero" id="home">
-<small>YOUR TRADING JOURNEY STARTS HERE</small>
-<h1>Trade Your Potential.<br><span>Prove Your Skills.</span></h1>
-<p>Build your trading skills with ASF Trader's simulated evaluation platform.</p>
-<a class="btn" href="#challenges">Explore Challenges</a>
+ <small>YOUR TRADING JOURNEY STARTS HERE</small>
+ <h1>Trade Your Potential.<br>
+ <span>Prove Your Skills.</span></h1>
+ <p>Build your trading skills with ASF Trader's simulated evaluation platform.</p>
+ <a class="gold btn" href="#challenges">Explore Challenges</a>
 </div>
 
 <section id="challenges">
-<h2>Choose Your Challenge</h2>
-<p class="sub">Free simulated evaluation accounts</p>
-<div class="cards">
-<div class="card">
-<h3>$5,000</h3>
-<p>Profit Target: 8%<br>Daily Loss: 5%<br>Max Loss: 10%<br>Demo Account</p>
-<button>View Demo</button>
-</div>
-<div class="card">
-<h3>$10,000</h3>
-<p>Profit Target: 8%<br>Daily Loss: 5%<br>Max Loss: 10%<br>Demo Account</p>
-<button>View Demo</button>
-</div>
-<div class="card">
-<h3>$25,000</h3>
-<p>Profit Target: 8%<br>Daily Loss: 5%<br>Max Loss: 10%<br>Demo Account</p>
-<button>View Demo</button>
-</div>
-</div>
+ <h2>Choose Your Challenge</h2>
+ <p class="muted">Free simulated evaluation accounts</p>
+ <div class="cards">
+  <div class="card">
+   <h3>$5,000</h3>
+   <p>Profit Target: 8%<br>Daily Loss: 5%<br>Max Loss: 10%<br>Demo Account</p>
+   <button class="gold" onclick="requireLogin()">View Demo</button>
+  </div>
+  <div class="card">
+   <h3>$10,000</h3>
+   <p>Profit Target: 8%<br>Daily Loss: 5%<br>Max Loss: 10%<br>Demo Account</p>
+   <button class="gold" onclick="requireLogin()">View Demo</button>
+  </div>
+  <div class="card">
+   <h3>$25,000</h3>
+   <p>Profit Target: 8%<br>Daily Loss: 5%<br>Max Loss: 10%<br>Demo Account</p>
+   <button class="gold" onclick="requireLogin()">View Demo</button>
+  </div>
+ </div>
 </section>
 
 <section id="about">
-<h2>Why ASF Trader?</h2>
-<p class="sub">A learning-first simulated trading environment.</p>
-<div class="features">
-<div class="feature"><h3>📊 Performance</h3><p>Track your results.</p></div>
-<div class="feature"><h3>🎯 Clear Rules</h3><p>Understand objectives.</p></div>
-<div class="feature"><h3>📈 Progress</h3><p>Improve your strategy.</p></div>
-</div>
+ <h2>Why ASF Trader?</h2>
+ <p class="muted">A learning-first simulated trading environment.</p>
+ <div class="features">
+  <div class="feature"><h3>📊 Performance</h3><p>Track your results.</p></div>
+  <div class="feature"><h3>🎯 Clear Rules</h3><p>Understand objectives.</p></div>
+  <div class="feature"><h3>📈 Progress</h3><p>Improve your strategy.</p></div>
+ </div>
+</section>
+
+<section id="dashboard">
+ <div class="dashboard">
+  <h2>Welcome to ASF TRADER</h2>
+  <p class="muted">Your User Dashboard</p>
+  <h3 id="profile-name">User</h3>
+  <p>Email: <span id="profile-email"></span></p>
+  <p class="muted">User ID:</p>
+  <p id="profile-uid" class="muted"></p>
+  <p id="verification-status"></p>
+  <button class="gold" onclick="sendVerification()">Verify Email</button>
+  <button class="white" onclick="logout()">Logout</button>
+ </div>
 </section>
 
 <footer>
-<p>© 2026 ASF Trader</p>
-<p>Educational demo only. No real trading, funding or payouts.</p>
+ <p>© 2026 ASF Trader</p>
+ <p>Educational demo only. No real trading, funding or payouts.</p>
 </footer>
 
-<!-- ASF TRADER AUTH BUTTONS -->
-<div id="auth-buttons" style="position:fixed;top:15px;right:15px;z-index:9999;display:flex;gap:8px">
-  <button onclick="showAuth('login')" style="padding:10px 16px;background:#d9b45b;color:#080d18;border:0;border-radius:6px;font-weight:bold">Login</button>
-  <button onclick="showAuth('signup')" style="padding:10px 16px;background:#fff;color:#080d18;border:0;border-radius:6px;font-weight:bold">Sign Up</button>
+<div id="auth-box">
+ <div class="auth-card">
+  <button class="white" style="float:right" onclick="closeAuth()">✕</button>
+  <h2 id="auth-title">Login</h2>
+
+  <input id="auth-name" type="text"
+   placeholder="Full Name" style="display:none">
+
+  <input id="auth-email" type="email"
+   placeholder="Email Address" autocomplete="email">
+
+  <input id="auth-password" type="password"
+   placeholder="Password (minimum 6 characters)"
+   autocomplete="current-password">
+
+  <button id="auth-submit" class="gold"
+   onclick="submitAuth()">Login</button>
+
+  <p id="auth-message"></p>
+
+  <p><a href="#" onclick="forgotPassword();return false">
+   Forgot Password?
+  </a></p>
+
+  <p class="muted" style="font-size:13px">
+   Create your own ASF Trader account.
+  </p>
+ </div>
 </div>
 
-<div id="auth-box" style="display:none;position:fixed;inset:0;background:#000c;z-index:10000;align-items:center;justify-content:center;padding:20px">
-  <div style="background:#142136;padding:25px;border-radius:12px;width:100%;max-width:350px;color:white">
-    <button onclick="closeAuth()" style="float:right">✕</button>
-    <h2 id="auth-title">Login</h2>
-    <input id="auth-email" type="email" placeholder="Email" style="width:100%;padding:12px;margin:10px 0;box-sizing:border-box">
-    <input id="auth-password" type="password" placeholder="Password" style="width:100%;padding:12px;margin:10px 0;box-sizing:border-box">
-    <button id="auth-submit" onclick="submitAuth()" style="width:100%;padding:13px;background:#d9b45b;border:0;font-weight:bold">Login</button>
-    <p id="auth-message"></p>
-  </div>
-</div>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = https://pulbigtnmtmnqitnwzkq.supabase.co/rest/v1/
-const SUPABASE_KEY = sb_publishable_MpsfuxaDGUIA7A72D4sf-g_rTru4Kj-
+// Your Firebase Configuration
+const firebaseConfig = {
+ apiKey: "AIzaSyB3sLhBJw7BHd_OOjLwFqkVrG5naw84LT0",
+ authDomain: "asf-trader.firebaseapp.com",
+ projectId: "asf-trader",
+ storageBucket: "asf-trader.firebasestorage.app",
+ messagingSenderId: "395676081355",
+ appId: "1:395676081355:web:0f943a6322744639320f4e",
+ measurementId: "G-E2Q044N0X8"
+};
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
 
 let authMode = "login";
 
-function showAuth(mode) {
-  authMode = mode;
-  document.getElementById("auth-title").textContent =
-    mode === "login" ? "Login to ASF Trader" : "Create Account";
-  document.getElementById("auth-submit").textContent =
-    mode === "login" ? "Login" : "Sign Up";
-  document.getElementById("auth-message").textContent = "";
-  document.getElementById("auth-box").style.display = "flex";
+function showAuth(mode){
+ authMode = mode;
+ document.getElementById("auth-box").style.display="flex";
+ document.getElementById("auth-title").textContent =
+  mode==="login" ? "Login to ASF Trader" : "Create Account";
+ document.getElementById("auth-submit").textContent =
+  mode==="login" ? "Login" : "Sign Up";
+ document.getElementById("auth-name").style.display =
+  mode==="signup" ? "block" : "none";
+ document.getElementById("auth-password").value="";
+ document.getElementById("auth-message").textContent="";
 }
 
-function closeAuth() {
-  document.getElementById("auth-box").style.display = "none";
+function closeAuth(){
+ document.getElementById("auth-box").style.display="none";
 }
 
-async function submitAuth() {
-  const email = document.getElementById("auth-email").value.trim();
-  const password = document.getElementById("auth-password").value;
-  const message = document.getElementById("auth-message");
+async function submitAuth(){
+ const name=document.getElementById("auth-name").value.trim();
+ const email=document.getElementById("auth-email").value.trim();
+ const password=document.getElementById("auth-password").value;
+ const message=document.getElementById("auth-message");
+ const submit=document.getElementById("auth-submit");
 
-  if (!email || password.length < 6) {
-    message.textContent = "Enter email and password (minimum 6 characters).";
-    return;
+ if(!email || password.length<6){
+  message.textContent="Enter a valid email and password of at least 6 characters.";
+  return;
+ }
+ if(authMode==="signup" && !name){
+  message.textContent="Please enter your full name.";
+  return;
+ }
+
+ submit.disabled=true;
+ message.textContent="Please wait...";
+
+ try{
+  if(authMode==="signup"){
+   const result=await auth.createUserWithEmailAndPassword(email,password);
+   await result.user.updateProfile({displayName:name});
+   try{
+    await result.user.sendEmailVerification();
+    message.textContent="Account created! Verification email sent.";
+   }catch(e){
+    message.textContent="Account created. You can request email verification from Dashboard.";
+   }
+  }else{
+   await auth.signInWithEmailAndPassword(email,password);
+   message.textContent="Login successful!";
   }
+  closeAuth();
+ }catch(error){
+  message.textContent=error.message;
+ }finally{
+  submit.disabled=false;
+ }
+}
 
-  message.textContent = "Please wait...";
+async function forgotPassword(){
+ const email=document.getElementById("auth-email").value.trim();
+ const message=document.getElementById("auth-message");
+ if(!email){
+  message.textContent="First enter your email address.";
+  return;
+ }
+ try{
+  await auth.sendPasswordResetEmail(email);
+  message.textContent="Password reset email sent. Check your inbox.";
+ }catch(error){
+  message.textContent=error.message;
+ }
+}
 
-  try {
-    const result = authMode === "signup"
-      ? await supabaseClient.auth.signUp({ email, password })
-      : await supabaseClient.auth.signInWithPassword({ email, password });
+auth.onAuthStateChanged(user=>{
+ const loggedIn=!!user;
+ document.getElementById("auth-buttons").style.display=
+  loggedIn?"none":"flex";
+ document.getElementById("user-actions").style.display=
+  loggedIn?"flex":"none";
 
-    if (result.error) throw result.error;
+ if(user){
+  document.getElementById("profile-name").textContent=
+   user.displayName || "ASF Trader User";
+  document.getElementById("profile-email").textContent=user.email;
+  document.getElementById("profile-uid").textContent=user.uid;
+  document.getElementById("verification-status").textContent=
+   user.emailVerified ? "Email Verified ✓" : "Email Not Verified";
+ }else{
+  document.getElementById("dashboard").style.display="none";
+ }
+});
 
-    message.textContent = authMode === "signup"
-      ? "Account created! Check your email for confirmation."
-      : "Login successful!";
+function openDashboard(){
+ const dashboard=document.getElementById("dashboard");
+ dashboard.style.display="block";
+ dashboard.scrollIntoView({behavior:"smooth"});
+}
 
-  } catch (error) {
-    message.textContent = error.message;
-  }
+function requireLogin(){
+ if(auth.currentUser){
+  openDashboard();
+ }else{
+  showAuth("login");
+ }
+}
+
+async function sendVerification(){
+ const user=auth.currentUser;
+ if(!user)return;
+ try{
+  await user.sendEmailVerification();
+  alert("Verification email sent. Check your inbox.");
+ }catch(error){
+  alert(error.message);
+ }
+}
+
+async function logout(){
+ try{
+  await auth.signOut();
+  window.scrollTo({top:0,behavior:"smooth"});
+ }catch(error){
+  alert(error.message);
+ }
 }
 </script>
 
