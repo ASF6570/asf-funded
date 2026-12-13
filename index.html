@@ -4,338 +4,426 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b16">
-<title>ASF TRADER | Premium Platform</title>
+<title>ASF TRADER | Elite Terminal</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-:root{
- --bg:#070b16;--panel:#111b2e;--blue:#258cff;
- --cyan:#38d5ff;--gold:#f5c76b;--white:#f5f8ff;
- --muted:#91a0b9;--line:rgba(255,255,255,.1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
- font-family:Inter,Arial,sans-serif;color:var(--white);
- background:
- radial-gradient(ellipse at 10% 15%,rgba(37,140,255,.16),transparent 40%),
- radial-gradient(ellipse at 85% 70%,rgba(245,199,107,.08),transparent 35%),
- var(--bg);min-height:100vh;overflow-x:hidden;
+ background:#070b14;color:#fff;
+ font-family:Arial,sans-serif;overflow-x:hidden
 }
-button,input{font:inherit}
-button{cursor:pointer}
-.nav{
- max-width:1200px;margin:auto;padding:20px 5%;
- display:flex;align-items:center;justify-content:space-between;
-}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1px}
-.logo-icon{
- width:43px;height:43px;border-radius:13px;display:grid;place-items:center;
- background:linear-gradient(135deg,var(--gold),#fff1b8);
- color:#111;font-size:23px;box-shadow:0 0 25px #f5c76b35;
-}
-.logo span{color:var(--gold)}
-.nav-links{display:flex;gap:25px}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:12px}
-.nav-links a:hover{color:white}
-.btn{
- padding:14px 20px;border:0;border-radius:12px;
- font-size:12px;font-weight:800;transition:.25s;
-}
-.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
-.blue{
- background:linear-gradient(110deg,#1675e9,#35b9ff);
- color:white;box-shadow:0 8px 25px #258cff30;
-}
-.gold{
- background:linear-gradient(110deg,#e8b84e,#fff0aa);
- color:#17120a;box-shadow:0 8px 25px #f5c76b25;
-}
-.outline{background:transparent;color:white;border:1px solid var(--line)}
-.hero{
- max-width:1200px;margin:auto;padding:80px 5%;
- display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center;
-}
-.eyebrow{
- display:inline-flex;align-items:center;gap:10px;
- padding:10px 15px;border:1px solid #38d5ff35;
- background:#258cff12;color:#7acaff;border-radius:40px;
- font-size:11px;font-weight:800;letter-spacing:1.2px;
-}
-.dot{width:8px;height:8px;border-radius:50%;background:#48e5a0;box-shadow:0 0 12px #48e5a0}
-h1{font-size:clamp(42px,6vw,76px);font-weight:900;line-height:1.08;letter-spacing:-3px;margin:25px 0}
-.gradient{
- background:linear-gradient(100deg,#fff,#60baff 55%,#f5c76b);
- -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero p{font-size:14px;color:var(--muted);line-height:1.9;max-width:530px}
-.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
-.note{font-size:11px!important;margin-top:18px}
-.terminal{
- padding:22px;border:1px solid #5ba0ff35;border-radius:22px;
- background:linear-gradient(145deg,#142139,#091221);
- box-shadow:0 25px 90px #0008,0 0 40px #258cff15;
- animation:float 5s ease-in-out infinite;
-}
-@keyframes float{50%{transform:translateY(-12px)}}
-.terminal-head{display:flex;justify-content:space-between;margin-bottom:25px;font-size:12px;font-weight:800}
-.demo{color:#4ce0a0;font-weight:500}
-.market{font-size:28px;font-weight:900;margin-top:8px}
-.chart{height:190px;margin-top:22px}
-.chart svg{width:100%;height:100%}
-.gridline{stroke:#ffffff15;stroke-dasharray:4 6}
-.chartline{fill:none;stroke:#38baff;stroke-width:3;filter:drop-shadow(0 0 7px #258cff)}
-.chartfill{fill:url(#grad)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
-.stat{padding:13px;background:#ffffff09;border-radius:11px}
-.stat small{display:block;font-size:9px;color:var(--muted);margin-bottom:7px}
-.stat b{font-size:12px}
-.section{max-width:1200px;margin:auto;padding:65px 5%}
-.heading{text-align:center;margin-bottom:35px}
-.heading small{color:var(--gold);letter-spacing:2px;font-weight:800;font-size:10px}
-.heading h2{font-size:clamp(27px,4vw,40px);margin:13px 0}
-.heading p{font-size:12px;color:var(--muted);line-height:1.8}
-.features,.programs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{
- padding:24px;border:1px solid var(--line);border-radius:17px;
- background:linear-gradient(145deg,#142139,#0b1322);transition:.3s;
-}
-.card:hover{transform:translateY(-6px);border-color:#258cff80}
-.symbol{
- width:45px;height:45px;border-radius:13px;display:grid;place-items:center;
- background:#258cff20;font-size:21px;margin-bottom:17px;
-}
-.card h3{font-size:15px;margin-bottom:10px}
-.card p{font-size:11px;color:var(--muted);line-height:1.9}
-.programs .card{padding:25px}
-.programs small{color:var(--gold);font-weight:800;font-size:10px;letter-spacing:1px}
-.programs h3{font-size:22px;margin:14px 0}
-.programs button{width:100%;margin-top:20px}
-.notice{
- max-width:1100px;margin:0 auto 35px;padding:0 5%;
- text-align:center;color:#8492aa;font-size:10px;line-height:1.8;
-}
-footer{padding:25px;text-align:center;border-top:1px solid var(--line);color:#8190a8;font-size:11px}
+:root{--gold:#e7c15c;--blue:#132440;--muted:#a9b7cb}
+button{cursor:pointer;border:0;font-weight:bold}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1150px;margin:auto}
 
-/* LOGIN AND SIGNUP */
-.modal{
- display:none;position:fixed;inset:0;z-index:9999;
- background:#020610eF;backdrop-filter:blur(12px);
- align-items:center;justify-content:center;padding:18px;
+/* NAVIGATION */
+header{
+ position:sticky;top:0;z-index:100;
+ background:rgba(7,11,20,.94);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid #293650;
 }
-.modal.show{display:flex;animation:fade .2s ease}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.auth-box{
- width:100%;max-width:420px;padding:30px;
- position:relative;border-radius:23px;
- background:linear-gradient(145deg,#172641,#0a1221);
- border:1px solid #5ba0ff55;box-shadow:0 25px 90px #000b;
- animation:pop .25s ease;
+.nav{
+ min-height:75px;display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap
 }
-@keyframes pop{from{transform:scale(.94)}to{transform:scale(1)}}
-.close{
- position:absolute;right:17px;top:12px;
- background:none;border:0;color:#aab7ca;font-size:27px;
+.logo{font-size:25px;font-weight:900;color:var(--gold)}
+.logo span{color:white}
+.navlinks{display:flex;gap:22px;flex-wrap:wrap}
+.navlinks a{font-size:14px;color:#c7d1df}
+.navlinks a:hover{color:var(--gold)}
+.navbuttons{display:flex;gap:9px}
+.btn{
+ padding:12px 20px;border-radius:8px;
+ transition:.3s;font-size:14px
 }
-.auth-brand{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:900}
-.auth-box h2{font-size:25px;margin:12px 0 8px}
-.auth-box>p{font-size:12px;color:var(--muted);margin-bottom:22px}
-.auth-box label{display:block;font-size:11px;margin:15px 0 8px;color:#c9d4e4}
-.auth-box input{
- width:100%;padding:14px;border-radius:11px;
- border:1px solid var(--line);background:#080f1d;color:white;
- outline:none;font-size:13px;
+.btn:hover{transform:translateY(-3px);box-shadow:0 5px 20px #e7c15c55}
+.goldbtn{background:linear-gradient(100deg,#b58a36,#f5d982);color:#101827}
+.darkbtn{background:#1c2c45;color:white;border:1px solid #455b79}
+
+/* HERO */
+.hero{
+ position:relative;min-height:570px;
+ display:flex;align-items:center;overflow:hidden;
+ background:radial-gradient(ellipse at 80% 50%,#1b3557 0%,#0b1425 40%,#070b14 75%);
 }
-.auth-box input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #258cff20}
-.auth-submit{width:100%;margin-top:20px}
-.auth-switch{text-align:center;font-size:11px;color:var(--muted);margin-top:18px}
-.auth-switch a{color:#69baff;cursor:pointer;font-weight:700}
-.message{font-size:11px;line-height:1.6;margin-top:13px}
-.message.error{color:#ff6872}
-.message.success{color:#4ee0a0}
+.hero:before{
+ content:"";position:absolute;width:450px;height:450px;
+ right:-100px;top:50px;border:1px solid #e7c15c44;
+ border-radius:50%;box-shadow:0 0 50px #e7c15c16;
+ animation:orbit 15s linear infinite
+}
+.hero:after{
+ content:"";position:absolute;width:330px;height:330px;
+ right:-40px;top:110px;border:1px solid #648ac044;
+ border-radius:50%;animation:orbit 10s linear infinite reverse
+}
+.hero-content{position:relative;z-index:2;max-width:650px;padding:85px 0}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(40px,7vw,72px);line-height:1.12;margin:22px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);line-height:1.9;max-width:520px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+/* MOVING CHART */
+.chart{
+ position:absolute;right:4%;top:24%;width:370px;height:250px;
+ display:flex;align-items:end;justify-content:center;gap:9px;
+ opacity:.8;z-index:1
+}
+.bar{
+ width:17px;border-radius:4px 4px 0 0;
+ background:linear-gradient(to top,#8e6822,var(--gold));
+ animation:barMove 2s ease-in-out infinite alternate;
+ box-shadow:0 0 15px #e7c15c22
+}
+.bar:nth-child(odd){animation-delay:.5s}
+.bar:nth-child(3n){animation-delay:1s}
+
+/* SECTIONS */
+section{padding:75px 0}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-size:32px;color:var(--gold);margin-bottom:12px}
+.section-title p{color:var(--muted)}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px
+}
+.card{
+ background:linear-gradient(145deg,#172943,#0e192b);
+ border:1px solid #344766;border-radius:15px;
+ padding:28px;text-align:center;
+ transition:.35s;position:relative;overflow:hidden
+}
+.card:hover{
+ transform:translateY(-9px);
+ border-color:var(--gold);
+ box-shadow:0 15px 35px #0008,0 0 20px #e7c15c15
+}
+.card h3{color:var(--gold);font-size:29px;margin:12px 0}
+.card p{color:var(--muted);line-height:2;font-size:14px}
+.card .btn{margin-top:20px;width:100%}
+.features .card h3{font-size:20px}
 
 /* DASHBOARD */
-#dashboard{display:none;max-width:1200px;margin:auto;padding:35px 5% 70px}
-.dash-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:20px 0 30px}
-.dash-head h1{font-size:32px;letter-spacing:-1px;margin:12px 0}
-.dash-head p{color:var(--muted);font-size:12px}
-.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.dash-card{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
-.dash-card small{color:var(--muted);font-size:11px}
-.dash-card h2{font-size:23px;margin-top:12px}
-.dash-card p{font-size:10px;color:#55dba0;margin-top:8px}
-.dash-panel{margin-top:18px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
-.dash-panel h3{font-size:15px;margin-bottom:12px}
-.dash-panel p{font-size:12px;color:var(--muted);line-height:1.9}
-#verifyNotice{display:none;padding:13px;background:#493817;color:#ffdb8a;font-size:11px;border-radius:10px;margin-bottom:17px}
-@media(max-width:800px){
- .hero{grid-template-columns:1fr;text-align:center;padding-top:45px}
- .hero p{margin:auto}.actions{justify-content:center}
- .nav-links{display:none}
- .terminal{max-width:550px;margin:auto;width:100%}
- .features,.programs{grid-template-columns:1fr 1fr}
+#dashboard{display:none;background:#0b1322}
+.dashboard-card{
+ background:linear-gradient(145deg,#172943,#0b1425);
+ border:1px solid #455b79;border-radius:18px;padding:30px
 }
-@media(max-width:520px){
- .nav{padding:16px 5%}.logo{font-size:13px}
- .nav>.btn{padding:12px;font-size:10px}
- .hero{padding-top:40px}
- h1{letter-spacing:-2px}
- .features,.programs,.dash-grid{grid-template-columns:1fr}
- .section{padding:48px 5%}
- .auth-box{padding:25px 20px}
- .terminal{padding:16px}
+.profile-icon{
+ width:70px;height:70px;border-radius:50%;
+ background:linear-gradient(135deg,#e7c15c,#906b27);
+ display:grid;place-items:center;font-size:30px;color:#101827;
+ margin-bottom:20px
+}
+.stat{
+ background:#101e32;padding:20px;border-radius:12px;
+ border:1px solid #344766
+}
+.stat small{color:var(--muted)}
+.stat h3{color:var(--gold);margin-top:10px}
+.dashboard-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:15px;margin-top:25px
+}
+#verify-status{margin:15px 0;color:var(--muted);line-height:1.8}
+
+/* AUTH MODAL */
+#auth-box{
+ display:none;position:fixed;inset:0;z-index:9999;
+ background:rgba(0,0,0,.88);backdrop-filter:blur(13px);
+ align-items:center;justify-content:center;padding:16px;
+ animation:fadeIn .35s
+}
+.auth-card{
+ position:relative;width:100%;max-width:460px;
+ max-height:92vh;overflow:auto;
+ padding:30px;background:linear-gradient(145deg,#172b48,#091321);
+ border:1px solid #b99143;border-radius:20px;
+ box-shadow:0 0 50px #d9b45b22;
+ animation:popIn .55s cubic-bezier(.2,.8,.2,1)
+}
+.close{
+ position:absolute;right:18px;top:18px;
+ background:#263952;color:white;border-radius:8px;
+ width:38px;height:38px;font-size:20px
+}
+.auth-brand{text-align:center;color:var(--gold);font-weight:bold;letter-spacing:3px}
+.auth-card h2{text-align:center;color:var(--gold);font-size:29px;margin:18px 0 8px}
+.auth-sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:23px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:20px}
+.auth-tabs button{
+ flex:1;padding:12px;border-radius:8px;
+ background:#1b2b44;color:#aabbd2
+}
+.auth-tabs button.active{
+ background:linear-gradient(100deg,#b58a36,#f5d982);
+ color:#101827
+}
+.auth-card label{display:block;color:#c6d3e5;font-size:13px;margin:13px 0 6px}
+.auth-card input{
+ width:100%;padding:14px;border-radius:9px;
+ border:1px solid #405575;background:#0b1729;
+ color:white;font-size:15px;outline:none
+}
+.auth-card input:focus{
+ border-color:var(--gold);
+ box-shadow:0 0 14px #e7c15c33
+}
+.auth-card input::placeholder{color:#8494aa}
+#auth-submit{
+ width:100%;padding:15px;margin-top:20px;
+ border-radius:9px;color:#101827;
+ background:linear-gradient(100deg,#b58a36,#f5d982);
+ font-size:16px;transition:.3s
+}
+#auth-submit:hover{transform:translateY(-3px);box-shadow:0 0 20px #e7c15c55}
+#auth-submit:disabled{opacity:.6}
+#auth-message{
+ margin-top:14px;min-height:22px;
+ font-size:14px;line-height:1.6;font-weight:bold
+}
+#auth-message.error{color:#ff4545}
+#auth-message.success{color:#25e890}
+#auth-message.info{color:#e5c46c}
+.auth-links{
+ display:flex;justify-content:space-between;gap:8px;
+ flex-wrap:wrap;margin-top:17px;font-size:13px
+}
+.auth-links a{color:var(--gold);text-decoration:underline}
+.auth-bottom{text-align:center;color:var(--muted);font-size:11px;margin-top:23px}
+
+/* FOOTER */
+footer{
+ padding:35px 0;text-align:center;
+ background:#050911;border-top:1px solid #26354d;
+ color:#8c9bb0;font-size:13px;line-height:2
+}
+footer strong{color:var(--gold)}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{
+ from{opacity:0;transform:translateY(40px) scale(.9)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes barMove{
+ from{height:35%}to{height:95%}
+}
+@media(max-width:700px){
+ .nav{justify-content:center;padding:15px 0}
+ .navlinks{justify-content:center}
+ .hero{min-height:510px}
+ .hero-content{padding:70px 0}
+ .chart{right:-130px;opacity:.22}
+ .auth-card{padding:24px 19px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
 }
 </style>
 </head>
 
 <body>
 
-<nav class="nav">
- <div class="logo"><div class="logo-icon">A</div> ASF <span>TRADER</span></div>
- <div class="nav-links">
-  <a href="#home">Home</a>
-  <a href="#features">Features</a>
-  <a href="#programs">Programs</a>
-  <a href="#about">About</a>
- </div>
- <button class="btn blue" id="navBtn" onclick="openAuth('signup')">GET STARTED</button>
-</nav>
+<header>
+ <div class="container nav">
+  <div class="logo">ASF <span>TRADER</span></div>
 
-<main id="home">
-<section class="hero">
- <div>
-  <div class="eyebrow"><span class="dot"></span> THE NEXT LEVEL OF TRADING</div>
-  <h1>TRADE SMART.<br><span class="gradient">THINK BIG.</span></h1>
-  <p>Welcome to ASF TRADER. Explore a modern trading-inspired platform built to help you learn, track your progress and improve your trading journey.</p>
-  <div class="actions">
-   <button class="btn gold" id="heroBtn" onclick="openAuth('signup')">GET STARTED →</button>
-   <a href="#features"><button class="btn outline">EXPLORE PLATFORM</button></a>
+  <nav class="navlinks">
+   <a href="#home">Home</a>
+   <a href="#challenges">Challenges</a>
+   <a href="#about">About</a>
+  </nav>
+
+  <div class="navbuttons" id="auth-buttons">
+   <button class="btn darkbtn" onclick="showAuth('login')">LOGIN</button>
+   <button class="btn goldbtn" onclick="showAuth('signup')">SIGN UP</button>
   </div>
-  <p class="note">A modern educational trading experience.</p>
+
+  <div class="navbuttons" id="user-actions" style="display:none">
+   <button class="btn goldbtn" onclick="openDashboard()">Dashboard</button>
+   <button class="btn darkbtn" onclick="logout()">Logout</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<div class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow">THE ELITE TRADING EXPERIENCE</div>
+   <h1>MASTER THE<br><span>MARKET.</span></h1>
+   <p>Build your trading skills, track your progress and experience a modern simulated trading environment with ASF Trader.</p>
+   <div class="hero-actions">
+    <button class="btn goldbtn" onclick="showAuth('signup')">GET STARTED →</button>
+    <a href="#challenges" class="btn darkbtn">EXPLORE CHALLENGES</a>
+   </div>
+  </div>
  </div>
 
- <div class="terminal">
-  <div class="terminal-head">
-   <span>MARKET OVERVIEW</span><span class="demo">● DEMO VIEW</span>
+ <div class="chart" aria-hidden="true">
+  <div class="bar" style="height:35%"></div>
+  <div class="bar" style="height:52%"></div>
+  <div class="bar" style="height:43%"></div>
+  <div class="bar" style="height:65%"></div>
+  <div class="bar" style="height:55%"></div>
+  <div class="bar" style="height:80%"></div>
+  <div class="bar" style="height:62%"></div>
+  <div class="bar" style="height:95%"></div>
+  <div class="bar" style="height:75%"></div>
+  <div class="bar" style="height:88%"></div>
+  <div class="bar" style="height:100%"></div>
+  <div class="bar" style="height:90%"></div>
+ </div>
+</div>
+
+<section id="challenges">
+ <div class="container">
+  <div class="section-title">
+   <h2>OUR CHALLENGES</h2>
+   <p>Choose your simulated account size</p>
   </div>
-  <div style="font-size:11px;color:var(--muted)">Market visualization</div>
-  <div class="market">GOLD / USD</div>
-  <div class="chart">
-   <svg viewBox="0 0 500 180" preserveAspectRatio="none">
-    <defs>
-     <linearGradient id="grad" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0%" stop-color="#258cff" stop-opacity=".4"/>
-      <stop offset="100%" stop-color="#258cff" stop-opacity="0"/>
-     </linearGradient>
-    </defs>
-    <path class="gridline" d="M0 30H500 M0 75H500 M0 120H500 M0 165H500"/>
-    <path class="chartfill" d="M0 140 L35 125 L70 137 L105 90 L140 110 L175 78 L210 96 L245 53 L280 72 L315 43 L350 65 L385 25 L420 47 L455 18 L500 30 L500 180 L0 180Z"/>
-    <path class="chartline" d="M0 140 L35 125 L70 137 L105 90 L140 110 L175 78 L210 96 L245 53 L280 72 L315 43 L350 65 L385 25 L420 47 L455 18 L500 30"/>
-   </svg>
-  </div>
-  <div class="stats">
-   <div class="stat"><small>PLATFORM</small><b>ASF</b></div>
-   <div class="stat"><small>EXPERIENCE</small><b>Modern</b></div>
-   <div class="stat"><small>MODE</small><b>Demo</b></div>
+
+  <div class="cards">
+   <div class="card">
+    <div>STARTER ACCOUNT</div>
+    <h3>$5,000</h3>
+    <p>Profit Target: 8%<br>Daily Loss: 5%<br>Maximum Loss: 10%</p>
+    <button class="btn goldbtn" onclick="requireLogin()">SELECT ACCOUNT</button>
+   </div>
+
+   <div class="card">
+    <div>PRO ACCOUNT</div>
+    <h3>$10,000</h3>
+    <p>Profit Target: 8%<br>Daily Loss: 5%<br>Maximum Loss: 10%</p>
+    <button class="btn goldbtn" onclick="requireLogin()">SELECT ACCOUNT</button>
+   </div>
+
+   <div class="card">
+    <div>ELITE ACCOUNT</div>
+    <h3>$25,000</h3>
+    <p>Profit Target: 8%<br>Daily Loss: 5%<br>Maximum Loss: 10%</p>
+    <button class="btn goldbtn" onclick="requireLogin()">SELECT ACCOUNT</button>
+   </div>
   </div>
  </div>
 </section>
 
-<section class="section" id="features">
- <div class="heading">
-  <small>WHY ASF TRADER</small>
-  <h2>Built for a Better Experience</h2>
-  <p>Simple tools. Modern design. A smarter way to explore trading education.</p>
- </div>
- <div class="features">
-  <div class="card"><div class="symbol">📊</div><h3>Modern Dashboard</h3><p>A clean personal dashboard to access your platform and account.</p></div>
-  <div class="card"><div class="symbol">🔐</div><h3>Secure Login</h3><p>Firebase Authentication helps protect your account sign-in.</p></div>
-  <div class="card"><div class="symbol">⚡</div><h3>Fast Experience</h3><p>Responsive pages and smooth interactions on mobile and desktop.</p></div>
-  <div class="card"><div class="symbol">📈</div><h3>Trading Learning</h3><p>Explore trading concepts and improve your market knowledge.</p></div>
-  <div class="card"><div class="symbol">💎</div><h3>Premium Design</h3><p>A polished dark interface with blue and gold visual details.</p></div>
-  <div class="card"><div class="symbol">📱</div><h3>Mobile Friendly</h3><p>Designed for phones, tablets and computers.</p></div>
+<section id="about">
+ <div class="container">
+  <div class="section-title">
+   <h2>WHY ASF TRADER?</h2>
+   <p>A modern environment to develop trading skills.</p>
+  </div>
+
+  <div class="cards features">
+   <div class="card">
+    <h3>📊 PERFORMANCE</h3>
+    <p>Monitor your progress and trading journey.</p>
+   </div>
+   <div class="card">
+    <h3>🎯 CLEAR GOALS</h3>
+    <p>Understand your evaluation objectives.</p>
+   </div>
+   <div class="card">
+    <h3>🔒 SECURE ACCESS</h3>
+    <p>Firebase-powered account authentication.</p>
+   </div>
+  </div>
  </div>
 </section>
 
-<section class="section" id="programs">
- <div class="heading">
-  <small>EXPLORE OUR PLATFORM</small>
-  <h2>Trading Programs</h2>
-  <p>Illustrative program cards for the platform design.</p>
- </div>
- <div class="programs">
-  <div class="card"><small>01 / STARTER</small><h3>Beginner</h3><p>Learn the basics, understand risk and build a consistent learning routine.</p><button class="btn outline" onclick="openAuth('signup')">EXPLORE →</button></div>
-  <div class="card"><small>02 / ADVANCED</small><h3>Professional</h3><p>Explore advanced concepts, planning and disciplined trading habits.</p><button class="btn outline" onclick="openAuth('signup')">EXPLORE →</button></div>
-  <div class="card"><small>03 / LEARNING</small><h3>Mastery</h3><p>Focus on strategy development, analysis and continuous improvement.</p><button class="btn outline" onclick="openAuth('signup')">EXPLORE →</button></div>
- </div>
-</section>
+<section id="dashboard">
+ <div class="container">
+  <div class="dashboard-card">
+   <div class="profile-icon">👤</div>
+   <div class="eyebrow">PERSONAL TERMINAL</div>
+   <h2 style="color:#e7c15c;margin:12px 0">WELCOME TO ASF TRADER</h2>
+   <p style="color:#a9b7cb">Your personal account information</p>
 
-<section class="section" id="about">
- <div class="heading">
-  <small>ABOUT US</small>
-  <h2>Welcome to ASF TRADER</h2>
-  <p>Our goal is to provide a modern, simple and accessible trading-learning experience.<br>Learn at your own pace and make informed decisions.</p>
+   <div class="dashboard-grid">
+    <div class="stat">
+     <small>USER NAME</small>
+     <h3 id="profile-name">User</h3>
+    </div>
+    <div class="stat">
+     <small>ACCOUNT STATUS</small>
+     <h3>Registered</h3>
+    </div>
+    <div class="stat">
+     <small>EMAIL</small>
+     <h3 id="profile-email" style="font-size:14px;overflow-wrap:anywhere">-</h3>
+    </div>
+    <div class="stat">
+     <small>MEMBER SINCE</small>
+     <h3 id="profile-date" style="font-size:15px">-</h3>
+    </div>
+   </div>
+
+   <p id="profile-uid" style="color:#91a2bb;font-size:11px;overflow-wrap:anywhere;margin-top:20px"></p>
+   <p id="verify-status"></p>
+
+   <button class="btn goldbtn" onclick="sendVerification()">VERIFY EMAIL</button>
+   <button class="btn darkbtn" onclick="logout()">LOGOUT</button>
+  </div>
  </div>
 </section>
 </main>
 
-<!-- MEMBER DASHBOARD -->
-<section id="dashboard">
- <div class="dash-head">
-  <div>
-   <div class="eyebrow"><span class="dot"></span> PERSONAL SPACE</div>
-   <h1>Welcome Back 👋</h1>
-   <p id="userEmail">Your account</p>
+<footer>
+ <div class="container">
+  <strong>ASF TRADER</strong><br>
+  Trade Your Potential. Prove Your Skills.<br>
+  © 2026 ASF Trader. All Rights Reserved.<br>
+  Educational simulated trading environment. No real funding or payouts are provided.
+ </div>
+</footer>
+
+<!-- LOGIN / SIGNUP -->
+<div id="auth-box">
+ <div class="auth-card">
+  <button class="close" onclick="closeAuth()" aria-label="Close">×</button>
+
+  <div class="auth-brand">ASF / ELITE TERMINAL</div>
+  <h2 id="auth-title">WELCOME BACK</h2>
+  <p class="auth-sub" id="auth-sub">Access your personal trading account.</p>
+
+  <div class="auth-tabs">
+   <button id="login-tab" class="active" onclick="showAuth('login')">LOGIN</button>
+   <button id="signup-tab" onclick="showAuth('signup')">SIGN UP</button>
   </div>
-  <button class="btn outline" onclick="logout()">LOG OUT ↗</button>
- </div>
- <div id="verifyNotice">
-  Your email is not verified yet.
-  <button class="btn outline" onclick="resendVerification()" style="padding:7px;margin-left:5px">RESEND EMAIL</button>
- </div>
- <div class="dash-grid">
-  <div class="dash-card"><small>ACCOUNT STATUS</small><h2>ACTIVE</h2><p>● Authentication connected</p></div>
-  <div class="dash-card"><small>PLATFORM</small><h2>ASF TRADER</h2><p>● Personal dashboard</p></div>
-  <div class="dash-card"><small>ACCOUNT TYPE</small><h2>MEMBER</h2><p>● Educational access</p></div>
- </div>
- <div class="dash-panel">
-  <h3>YOUR TRADING SPACE</h3>
-  <p>Welcome to your personal ASF TRADER dashboard. You can use this space to explore educational trading content and platform updates.</p>
-  <button class="btn blue" style="margin-top:18px" onclick="showHome()">EXPLORE HOMEPAGE</button>
- </div>
- <div class="dash-panel">
-  <h3>IMPORTANT INFORMATION</h3>
-  <p>This website currently provides an educational and demonstration interface. It does not provide real funded trading accounts, deposits, withdrawals or payouts.</p>
- </div>
-</section>
 
-<div class="notice">
- ASF TRADER is an independent educational demonstration platform. Chart graphics and program cards are illustrative, not live market data or an offer of funded accounts. Trading involves risk.
-</div>
-<footer>© 2026 ASF TRADER. All Rights Reserved.</footer>
-
-<!-- LOGIN / SIGNUP POPUP -->
-<div class="modal" id="authModal">
- <div class="auth-box">
-  <button class="close" type="button" onclick="closeAuth()">×</button>
-  <div class="auth-brand">ASF TRADER</div>
-  <h2 id="authTitle">Welcome Back</h2>
-  <p id="authSubtitle">Login to continue to your account.</p>
-
-  <form id="authForm">
-   <label>Email Address</label>
-   <input id="email" type="email" placeholder="Enter your email" required>
-   <label>Password</label>
-   <input id="password" type="password" placeholder="Enter password" minlength="6" required>
-   <button class="btn blue auth-submit" id="submitBtn" type="submit">LOGIN TO ACCOUNT →</button>
-  </form>
-
-  <div class="message" id="authMessage"></div>
-  <div class="auth-switch" id="switchText">
-   Don't have an account? <a onclick="setAuthMode('signup')">Create Account</a>
+  <div id="name-field" style="display:none">
+   <label>FULL NAME</label>
+   <input id="auth-name" type="text" placeholder="Enter your full name" autocomplete="name">
   </div>
-  <div class="auth-switch"><a onclick="forgotPassword()">Forgot Password?</a></div>
+
+  <label>EMAIL ADDRESS</label>
+  <input id="auth-email" type="email" placeholder="Enter your email" autocomplete="email">
+
+  <label>PASSWORD</label>
+  <input id="auth-password" type="password" placeholder="Minimum 6 characters" autocomplete="current-password">
+
+  <button id="auth-submit" onclick="submitAuth()">SIGN IN TO ASF →</button>
+
+  <div id="auth-message" role="status" aria-live="polite"></div>
+
+  <div class="auth-links">
+   <a href="#" onclick="forgotPassword();return false">Forgot Password?</a>
+   <a href="#" onclick="showAuth('signup');return false">Create Account</a>
+  </div>
+
+  <div class="auth-bottom">
+   SECURE AUTHENTICATION POWERED BY FIREBASE
+  </div>
  </div>
 </div>
 
@@ -343,128 +431,216 @@ footer{padding:25px;text-align:center;border-top:1px solid var(--line);color:#81
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
 <script>
-// Modal controls work independently from Firebase initialization.
-let auth = null;
-let authMode = "login";
+/* FIREBASE CONFIG */
 
-function openAuth(mode="login"){
- setAuthMode(mode);
- document.getElementById("authModal").classList.add("show");
+const firebaseConfig = {
+ apiKey: "AIzaSyB3sLhBJw7BHd_OOjLwFqkVrG5naw84LT0",
+ authDomain: "asf-trader.firebaseapp.com",
+ projectId: "asf-trader",
+ storageBucket: "asf-trader.firebasestorage.app",
+ messagingSenderId: "395676081355",
+ appId: "1:395676081355:web:0f943a6322744639320f4e",
+ measurementId: "G-E2Q044N0X8"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+let authMode="login";
+
+/* MESSAGE */
+
+function message(text,type="info"){
+ const el=document.getElementById("auth-message");
+ el.textContent=text;
+ el.className=type;
 }
+
+/* OPEN LOGIN */
+
+function showAuth(mode){
+ authMode=mode;
+ document.getElementById("auth-box").style.display="flex";
+
+ document.getElementById("auth-title").textContent=
+  mode==="login"?"WELCOME BACK":"JOIN ASF TRADER";
+
+ document.getElementById("auth-sub").textContent=
+  mode==="login"?"Access your personal trading account.":"Create your personal account today.";
+
+ document.getElementById("name-field").style.display=
+  mode==="signup"?"block":"none";
+
+ document.getElementById("auth-submit").textContent=
+  mode==="login"?"SIGN IN TO ASF →":"CREATE ACCOUNT →";
+
+ document.getElementById("login-tab").className=
+  mode==="login"?"active":"";
+
+ document.getElementById("signup-tab").className=
+  mode==="signup"?"active":"";
+
+ document.getElementById("auth-password").value="";
+ message("");
+}
+
 function closeAuth(){
- document.getElementById("authModal").classList.remove("show");
-}
-function setAuthMode(mode){
- authMode = mode;
- const signup = mode === "signup";
- document.getElementById("authTitle").textContent =
-  signup ? "Create Account" : "Welcome Back";
- document.getElementById("authSubtitle").textContent =
-  signup ? "Join ASF TRADER today." : "Login to continue to your account.";
- document.getElementById("submitBtn").textContent =
-  signup ? "CREATE ACCOUNT →" : "LOGIN TO ACCOUNT →";
- document.getElementById("switchText").innerHTML = signup
-  ? 'Already have an account? <a onclick="setAuthMode(\'login\')">Login</a>'
-  : 'Don\'t have an account? <a onclick="setAuthMode(\'signup\')">Create Account</a>';
- document.getElementById("authMessage").textContent = "";
- document.getElementById("authMessage").className = "message";
-}
-function showMessage(msg,type="error"){
- const el=document.getElementById("authMessage");
- el.textContent=msg;
- el.className="message "+type;
+ document.getElementById("auth-box").style.display="none";
 }
 
-function showHome(){
- document.getElementById("home").style.display="block";
- document.getElementById("dashboard").style.display="none";
- document.querySelector(".notice").style.display="block";
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function showDashboard(user){
- document.getElementById("home").style.display="none";
- document.getElementById("dashboard").style.display="block";
- document.querySelector(".notice").style.display="none";
- document.getElementById("userEmail").textContent=user.email || "Your account";
- document.getElementById("verifyNotice").style.display=user.emailVerified?"none":"block";
- document.getElementById("navBtn").textContent="DASHBOARD";
- document.getElementById("navBtn").onclick=showDashboardFromButton;
- document.getElementById("heroBtn").textContent="OPEN DASHBOARD →";
- document.getElementById("heroBtn").onclick=showDashboardFromButton;
- closeAuth();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function showDashboardFromButton(){
- if(auth && auth.currentUser) showDashboard(auth.currentUser);
- else openAuth("login");
-}
-async function logout(){
- if(!auth){alert("Firebase is not connected. Please check your internet connection.");return;}
- try{await auth.signOut();showHome();}
- catch(e){alert(e.message);}
-}
-async function resendVerification(){
- if(!auth || !auth.currentUser)return;
- try{
-  await auth.currentUser.sendEmailVerification();
-  document.getElementById("verifyNotice").textContent="Verification email sent. Check your inbox.";
- }catch(e){
-  document.getElementById("verifyNotice").textContent=e.message;
- }
-}
-async function forgotPassword(){
- const email=document.getElementById("email").value.trim();
- if(!email){showMessage("Enter your email address first.");return;}
- if(!auth){showMessage("Firebase is not connected. Please refresh the page.");return;}
- try{
-  await auth.sendPasswordResetEmail(email);
-  showMessage("Password reset link sent. Check your email.","success");
- }catch(e){showMessage(e.message);}
-}
+/* LOGIN AND SIGNUP */
 
-// Firebase setup
-try{
- if(typeof firebase === "undefined"){
-  throw new Error("Firebase library could not load. Check your internet connection.");
- }
+async function submitAuth(){
+ const name=document.getElementById("auth-name").value.trim();
+ const email=document.getElementById("auth-email").value.trim();
+ const password=document.getElementById("auth-password").value;
+ const submit=document.getElementById("auth-submit");
 
- const firebaseConfig = {
-  apiKey: "AIzaSyB3sLhBJw7BHd_OOjLwFqkVrG5naw84LT0",
-  authDomain: "asf-trader.firebaseapp.com",
-  projectId: "asf-trader",
-  storageBucket: "asf-trader.firebasestorage.app",
-  messagingSenderId: "395676081355",
-  appId: "1:395676081355:web:0f943a6322744639320f4e",
-  measurementId: "G-E2Q044N0X8"
- };
-
- if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
- auth=firebase.auth();
-
- auth.onAuthStateChanged(user=>{
-  if(user){
-   showDashboard(user);
-  }else{
-   showHome();
-   document.getElementById("navBtn").textContent="GET STARTED";
-   document.getElementById("navBtn").onclick=()=>openAuth("signup");
-   document.getElementById("heroBtn").textContent="GET STARTED →";
-   document.getElementById("heroBtn").onclick=()=>openAuth("signup");
-  }
- });
-}catch(error){
- console.error("Firebase setup error:",error);
-}
-
-// Login and Signup
-document.getElementById("authForm").addEventListener("submit",async function(e){
- e.preventDefault();
-
- if(!auth){
-  showMessage("Firebase connection failed. Refresh the page and try again.");
+ if(!email || password.length<6){
+  message("Enter a valid email and password of at least 6 characters.","error");
   return;
  }
 
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const btn=docu
+ if(authMode==="signup" && !name){
+  message("Please enter your full name.","error");
+  return;
+ }
+
+ submit.disabled=true;
+ message("CONNECTING TO SECURE SERVER...","info");
+
+ try{
+  if(authMode==="signup"){
+   const result=await auth.createUserWithEmailAndPassword(email,password);
+
+   await result.user.updateProfile({displayName:name});
+
+   try{
+    await result.user.sendEmailVerification();
+    message("ACCOUNT CREATED! VERIFICATION EMAIL SENT.","success");
+   }catch(e){
+    message("Account created. Send verification again from Dashboard.","success");
+   }
+
+   setTimeout(closeAuth,1800);
+
+  }else{
+   await auth.signInWithEmailAndPassword(email,password);
+   message("LOGIN SUCCESSFUL! WELCOME BACK.","success");
+   setTimeout(closeAuth,1000);
+  }
+
+ }catch(error){
+  const errors={
+   "auth/invalid-email":"Please enter a valid email address.",
+   "auth/user-not-found":"No account found with this email.",
+   "auth/wrong-password":"Incorrect password. Please try again.",
+   "auth/invalid-credential":"Incorrect email or password.",
+   "auth/email-already-in-use":"This email is already registered.",
+   "auth/weak-password":"Password must be at least 6 characters.",
+   "auth/too-many-requests":"Too many attempts. Try again later.",
+   "auth/network-request-failed":"Internet connection problem.",
+   "auth/operation-not-allowed":"Email login is not enabled in Firebase."
+  };
+  message(errors[error.code]||error.message,"error");
+
+ }finally{
+  submit.disabled=false;
+ }
+}
+
+/* FORGOT PASSWORD */
+
+async function forgotPassword(){
+ const email=document.getElementById("auth-email").value.trim();
+
+ if(!email){
+  message("Please enter your email address first.","error");
+  return;
+ }
+
+ try{
+  await auth.sendPasswordResetEmail(email);
+  message("PASSWORD RESET EMAIL SENT. CHECK YOUR INBOX.","success");
+ }catch(error){
+  message(error.message,"error");
+ }
+}
+
+/* USER SESSION */
+
+auth.onAuthStateChanged(user=>{
+ const loggedIn=!!user;
+
+ document.getElementById("auth-buttons").style.display=
+  loggedIn?"none":"flex";
+
+ document.getElementById("user-actions").style.display=
+  loggedIn?"flex":"none";
+
+ if(user){
+  document.getElementById("profile-name").textContent=
+   user.displayName||"ASF Trader User";
+
+  document.getElementById("profile-email").textContent=user.email;
+  document.getElementById("profile-uid").textContent="USER ID: "+user.uid;
+
+  document.getElementById("profile-date").textContent=
+   user.metadata.creationTime
+   ?new Date(user.metadata.creationTime).toLocaleDateString()
+   :"-";
+
+  document.getElementById("verify-status").textContent=
+   user.emailVerified
+   ?"✓ YOUR EMAIL IS VERIFIED"
+   :"⚠ YOUR EMAIL IS NOT VERIFIED";
+
+ }else{
+  document.getElementById("dashboard").style.display="none";
+ }
+});
+
+/* DASHBOARD */
+
+function openDashboard(){
+ document.getElementById("dashboard").style.display="block";
+ document.getElementById("dashboard").scrollIntoView({behavior:"smooth"});
+}
+
+function requireLogin(){
+ if(auth.currentUser){
+  openDashboard();
+ }else{
+  showAuth("login");
+ }
+}
+
+/* EMAIL VERIFICATION */
+
+async function sendVerification(){
+ const user=auth.currentUser;
+ if(!user)return;
+
+ try{
+  await user.sendEmailVerification();
+  alert("Verification email sent. Check your inbox.");
+ }catch(error){
+  alert(error.message);
+ }
+}
+
+/* LOGOUT */
+
+async function logout(){
+ try{
+  await auth.signOut();
+  document.getElementById("auth-box").style.display="none";
+  window.scrollTo({top:0,behavior:"smooth"});
+ }catch(error){
+  alert(error.message);
+ }
+}
+</script>
+
+</body>
+</html>
