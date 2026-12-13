@@ -1137,5 +1137,30 @@ document.addEventListener("DOMContentLoaded", function() {
 })();
 </script>
  
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  const startButton = document.querySelector(
+    ".hero-actions button"
+  );
+
+  if (!startButton) return;
+
+  startButton.removeAttribute("onclick");
+
+  startButton.onclick = function() {
+    const challenges = document.getElementById("challenges");
+
+    if (challenges) {
+      challenges.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+  };
+
+});
+</script>
+ 
 </body>
 </html>
