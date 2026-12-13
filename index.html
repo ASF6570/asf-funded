@@ -1095,5 +1095,47 @@ document.addEventListener("DOMContentLoaded", function() {
 }
 </style>
  
+<script>
+(function() {
+
+  // Logout ke baad wapas login screen
+  window.logout = async function() {
+    try {
+      await auth.signOut();
+
+      document.getElementById("challenge-details").style.display = "none";
+      document.getElementById("challenges").style.display = "";
+      document.getElementById("dashboard").style.display = "none";
+
+      document.body.classList.remove("challenge-page");
+
+      const menu = document.getElementById("asf-menu-panel");
+      if (menu) menu.classList.remove("open");
+
+      window.scrollTo(0, 0);
+
+      showAuth("login");
+
+    } catch(error) {
+      alert(error.message);
+    }
+  };
+
+  // Login ke baghair challenge details nahi khulengi
+  document.addEventListener("click", function(event) {
+    const btn = event.target.closest("#challenges .card button");
+
+    if (!btn) return;
+
+    if (!auth.currentUser) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      showAuth("login");
+    }
+  }, true);
+
+})();
+</script>
+ 
 </body>
 </html>
