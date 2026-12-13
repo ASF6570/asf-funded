@@ -642,5 +642,59 @@ async function logout(){
 }
 </script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const challengeCards = document.querySelector("#challenges .cards");
+
+  if (!challengeCards) return;
+
+  challengeCards.innerHTML = `
+    <div class="card">
+      <div>STARTER ACCOUNT</div>
+      <h3>$5,000</h3>
+      <p>
+        <strong style="color:#e7c15c;font-size:22px">Price: $29</strong><br>
+        Profit Target: 8%<br>
+        Daily Loss: 5%<br>
+        Maximum Loss: 10%
+      </p>
+      <button class="btn goldbtn" onclick="requireLogin()">
+        SELECT CHALLENGE
+      </button>
+    </div>
+
+    <div class="card">
+      <div>PRO ACCOUNT</div>
+      <h3>$10,000</h3>
+      <p>
+        <strong style="color:#e7c15c;font-size:22px">Price: $69</strong><br>
+        Profit Target: 8%<br>
+        Daily Loss: 5%<br>
+        Maximum Loss: 10%
+      </p>
+      <button class="btn goldbtn" onclick="requireLogin()">
+        SELECT CHALLENGE
+      </button>
+    </div>
+
+    <div class="card">
+      <div>ELITE ACCOUNT</div>
+      <h3>$25,000</h3>
+      <p>
+        <strong style="color:#e7c15c;font-size:22px">Price: $169</strong><br>
+        Profit Target: 8%<br>
+        Daily Loss: 5%<br>
+        Maximum Loss: 10%
+      </p>
+      <button class="btn goldbtn" onclick="requireLogin()">
+        SELECT CHALLENGE
+      </button>
+    </div>
+  `;
+
+});
+</script>
+ 
 </body>
 </html>
