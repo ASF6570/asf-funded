@@ -1162,5 +1162,192 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
  
+<style>
+#challenge-details {
+  background:#080d18;
+  padding:25px 12px;
+}
+#challenge-details .details-box {
+  max-width:900px;
+  margin:10px auto;
+  padding:22px;
+  background:#101b30;
+  border:1px solid #344766;
+  border-radius:20px;
+}
+.asf-heading {
+  text-align:center;
+  color:#e7c15c;
+  font-size:27px;
+  margin:20px 0;
+}
+.asf-sub {
+  text-align:center;
+  color:#a9b7cb;
+  margin-bottom:25px;
+}
+.asf-label {
+  color:#e7c15c;
+  font-weight:bold;
+  margin:24px 0 12px;
+}
+.asf-options {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+.asf-option {
+  background:#1a2b46;
+  color:white;
+  border:1px solid #344766;
+  border-radius:10px;
+  padding:14px 5px;
+  font-weight:bold;
+}
+.asf-option.active {
+  background:#e7c15c;
+  color:#101827;
+  border-color:#e7c15c;
+}
+.asf-plan {
+  background:#172943;
+  border:1px solid #344766;
+  border-radius:14px;
+  padding:18px;
+  margin-top:12px;
+  color:white;
+}
+.asf-plan.active {
+  border:2px solid #e7c15c;
+}
+.asf-plan h3 {
+  color:#e7c15c;
+  margin-bottom:14px;
+}
+.asf-rule {
+  display:flex;
+  justify-content:space-between;
+  padding:11px 0;
+  border-bottom:1px solid #344766;
+  gap:10px;
+}
+.asf-continue {
+  width:100%;
+  padding:17px;
+  margin-top:20px;
+  background:linear-gradient(100deg,#b58a36,#f5d982);
+  color:#101827;
+  border-radius:10px;
+  font-size:16px;
+  font-weight:bold;
+}
+.asf-note {
+  color:#a9b7cb;
+  font-size:12px;
+  text-align:center;
+  margin-top:14px;
+}
+@media(max-width:420px) {
+  #challenge-details .details-box {padding:15px}
+  .asf-option {font-size:12px}
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+ const box = document.querySelector(
+   "#challenge-details .details-box"
+ );
+
+ if (!box || box.dataset.redesigned) return;
+ box.dataset.redesigned = "yes";
+
+ box.innerHTML = `
+  <button class="detail-btn back-btn"
+    onclick="closeChallengeDetails()">
+    ← Back to Challenges
+  </button>
+
+  <h2 class="asf-heading">ASF CHALLENGE CENTER</h2>
+  <p class="asf-sub">Build your trading journey with ASF Trader</p>
+
+  <div class="asf-label">1. CHALLENGE TYPE</div>
+  <div class="asf-options">
+    <button class="asf-option" disabled>1 STEP</button>
+    <button class="asf-option active">2 STEP</button>
+    <button class="asf-option" disabled>INSTANT</button>
+  </div>
+
+  <div class="asf-label">2. SELECT ACCOUNT SIZE</div>
+  <div class="asf-options">
+    <button class="asf-option" onclick="asfSize('5000','$29',this)">$5K</button>
+    <button class="asf-option active" onclick="asfSize('10000','$69',this)">$10K</button>
+    <button class="asf-option" onclick="asfSize('25000','$169',this)">$25K</button>
+  </div>
+
+  <div class="asf-label">3. SELECT YOUR PLAN</div>
+
+  <div class="asf-plan active">
+    <h3>★ STANDARD PLAN</h3>
+    <div class="asf-rule">
+      <span>Phase 1 Target</span><strong>8%</strong>
+    </div>
+    <div class="asf-rule">
+      <span>Phase 2 Target</span><strong>5%</strong>
+    </div>
+    <div class="asf-rule">
+      <span>Daily Loss Limit</span><strong>5%</strong>
+    </div>
+    <div class="asf-rule">
+      <span>Maximum Loss</span><strong>10%</strong>
+    </div>
+  </div>
+
+  <div class="asf-plan" style="opacity:.7">
+    <h3>FLEX PLAN</h3>
+    <p>Coming Soon</p>
+  </div>
+
+  <div class="asf-plan" style="opacity:.7">
+    <h3>PRO PLAN</h3>
+    <p>Coming Soon</p>
+  </div>
+
+  <div class="asf-label">YOUR ORDER</div>
+  <div class="asf-plan">
+    <div class="asf-rule">
+      <span>Account Size</span>
+      <strong id="detail-size">$10,000</strong>
+    </div>
+    <div class="asf-rule">
+      <span>Challenge Fee</span>
+      <strong id="detail-price">$69</strong>
+    </div>
+  </div>
+
+  <button class="asf-continue" onclick="continueChallenge()">
+    CONTINUE →
+  </button>
+
+  <p class="asf-note">
+    Simulated evaluation. No real funded account or payment is activated yet.
+  </p>
+ `;
+
+ window.asfSize = function(size,price,button) {
+   document.querySelectorAll("#challenge-details .asf-options:nth-of-type(2) .asf-option")
+     .forEach(b=>b.classList.remove("active"));
+
+   button.classList.add("active");
+
+   document.getElementById("detail-size").textContent =
+     "$" + Number(size).toLocaleString("en-US");
+
+   document.getElementById("detail-price").textContent = price;
+ };
+});
+</script>
+ 
 </body>
 </html>
