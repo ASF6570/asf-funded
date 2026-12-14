@@ -1349,5 +1349,172 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
  
+<style>
+#challenge-details .asf-new-center {
+  background: #101827;
+  color: #fff;
+  padding: 25px;
+  border-radius: 18px;
+  max-width: 650px;
+  margin: 20px auto;
+  font-family: Arial, sans-serif;
+}
+.asf-new-center h2 { margin: 0 0 8px; font-size: 27px; }
+.asf-new-center .asf-muted { color: #aab6c8; margin-bottom: 22px; }
+.asf-new-center .asf-label { margin: 20px 0 10px; font-weight: bold; }
+.asf-new-center .asf-options {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.asf-new-center button {
+  cursor: pointer; border: 1px solid #40506a;
+  background: #1b293d; color: white;
+  border-radius: 10px; padding: 13px 17px;
+  font-weight: bold;
+}
+.asf-new-center button.selected {
+  background: #087f65; border-color: #16c79a;
+}
+.asf-new-center .asf-price {
+  margin-top: 24px; padding: 20px;
+  background: #1b293d; border-radius: 13px;
+}
+.asf-new-center .asf-amount {
+  font-size: 36px; font-weight: bold; color: #20d6a2;
+}
+.asf-new-center .asf-continue {
+  width: 100%; margin-top: 20px;
+  background: #08a77e; border: 0; padding: 16px;
+  font-size: 16px;
+}
+.asf-new-center .asf-close {
+  margin-top: 12px; width: 100%;
+}
+</style>
+
+<script>
+(function () {
+  const prices = {
+    "5000":  { "1 Step": 39,  "2 Step": 29,  "Instant": 110 },
+    "10000": { "1 Step": 89,  "2 Step": 69,  "Instant": 157 },
+    "25000": { "1 Step": 200, "2 Step": 169, "Instant": 420 }
+  };
+
+  let selectedSize = "10000";
+  let selectedType = "2 Step";
+
+  function renderASF() {
+    const section = document.getElementById("challenge-details");
+    const box = section && section.querySelector(".details-box");
+    if (!section || !box) return;
+
+    const visible = getComputedStyle(section).display !== "none";
+    if (!visible) return;
+
+    if (box.querySelector(".asf-new-center")) return;
+
+    box.innerHTML = `
+      <div class="asf-new-center">
+        <h2>ASF Challenge Center</h2>
+        <div class="asf-muted">Choose your trading challenge</div>
+
+        <div class="asf-label">SELECT CHALLENGE TYPE</div>
+        <div class="asf-options" id="asf-types">
+          <button data-type="1 Step">1 STEP</button>
+          <button data-type="2 Step">2 STEP</button>
+          <button data-type="Instant">INSTANT</button>
+        </div>
+
+        <div class="asf-label">SELECT ACCOUNT SIZE</div>
+        <div class="asf-options" id="asf-sizes">
+          <button data-size="5000">$5,000</button>
+          <button data-size="10000">$10,000</button>
+          <button data-size="25000">$25,000</button>
+        </div>
+
+        <div class="asf-price">
+          <div class="asf-muted">Selected challenge fee</div>
+          <div class="asf-amount" id="asf-price">$69</div>
+          <div id="asf-summary">$10,000 Account · 2 Step</div>
+        </div>
+
+        <button class="asf-continue" id="asf-continue">CONTINUE</button>
+        <button class="asf-close" id="asf-close">BACK</button>
+      </div>
+    `;
+
+    function update() {
+      box.querySelectorAll("[data-type]").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.type === selectedType);
+      });
+      box.querySelectorAll("[data-size]").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.size === selectedSize);
+      });
+
+      document.getElementById("asf-price").textContent =
+        "$" + prices[selectedSize][selectedType];
+
+      document.getElementById("asf-summary").textContent =
+        "$" + Number(selectedSize).toLocaleString() +
+        " Account · " + selectedType;
+    }
+
+    box.querySelectorAll("[data-type]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedType = btn.dataset.type;
+        update();
+      });
+    });
+
+    box.querySelectorAll("[data-size]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedSize = btn.dataset.size;
+        update();
+      });
+    });
+
+    document.getElementById("asf-continue").addEventListener("click", () => {
+      alert(
+        "Demo selection: $" +
+        Number(selectedSize).toLocaleString() +
+        " Account | " + selectedType +
+        " | Fee: $" + prices[selectedSize][selectedType] +
+        ". Real payment is not connected yet."
+      );
+    });
+
+    document.getElementById("asf-close").addEventListener("click", () => {
+      section.style.display = "none";
+      document.body.classList.remove("challenge-page");
+    });
+
+    update();
+  }
+
+  function watchChallenge() {
+    const section = document.getElementById("challenge-details");
+    if (!section) return;
+
+    const observer = new MutationObserver(() => {
+      renderASF();
+    });
+
+    observer.observe(section, {
+      attributes: true,
+      childList: true,
+      subtree: true,
+      attributeFilter: ["style", "class"]
+    });
+
+    renderASF();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", watchChallenge);
+  } else {
+    watchChallenge();
+  }
+})();
+</script>
+
 </body>
 </html>
