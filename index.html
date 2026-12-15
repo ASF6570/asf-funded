@@ -1516,5 +1516,108 @@ document.addEventListener("DOMContentLoaded", function() {
 })();
 </script>
 
+<!-- ASF BINANCE PAYMENT PAGE -->
+<style>
+#asf-payment {
+ display:none;
+ background:#080d18;
+ color:white;
+ padding:25px 15px;
+ min-height:100vh;
+}
+#asf-payment .paybox {
+ max-width:600px;
+ margin:auto;
+ padding:22px;
+ background:#132440;
+ border:1px solid #e7c15c;
+ border-radius:15px;
+}
+#asf-payment h2 {color:#e7c15c;margin:18px 0}
+#asf-payment p {margin:13px 0}
+#asf-payment img {
+ display:block;
+ width:230px;
+ max-width:100%;
+ margin:20px auto;
+ background:white;
+ padding:8px;
+ border-radius:10px;
+}
+#asf-payment button {
+ width:100%;
+ padding:15px;
+ margin-top:12px;
+ border:0;
+ border-radius:8px;
+ background:#e7c15c;
+ font-weight:bold;
+}
+#asf-payment input {
+ width:100%;
+ padding:13px;
+ margin:10px 0;
+ border-radius:7px;
+}
+</style>
+
+<section id="asf-payment">
+ <div class="paybox">
+  <button onclick="asfBack()">← BACK</button>
+
+  <h2>ORDER SUMMARY</h2>
+  <p>Account: <strong id="pay-account"></strong></p>
+  <p>Challenge: <strong id="pay-type"></strong></p>
+  <p>Price: <strong id="pay-price"></strong></p>
+
+  <h2>BINANCE PAY</h2>
+  <img src="binance-pay-qr.jpg" alt="Binance Pay QR Code">
+
+  <p>Binance UID: <strong>1301206029</strong></p>
+  <p>Username: User-f1f2c6e8</p>
+
+  <button onclick="navigator.clipboard.writeText('1301206029')">
+   COPY BINANCE UID
+  </button>
+
+  <h2>PAYMENT DETAILS</h2>
+  <label>Transaction ID</label>
+  <input id="pay-tx" placeholder="Enter Transaction ID">
+
+  <label>Payment Screenshot</label>
+  <input id="pay-image" type="file" accept="image/*">
+
+  <p id="pay-message">
+   Payment submission will be connected after backend setup.
+  </p>
+ </div>
+</section>
+
+<script>
+function asfBack(){
+ document.getElementById('asf-payment').style.display='none';
+ document.getElementById('challenge-details').style.display='block';
+}
+
+document.addEventListener('click',function(e){
+ const btn=e.target.closest('#asf-continue');
+ if(!btn)return;
+
+ e.preventDefault();
+ e.stopImmediatePropagation();
+
+ const summary=document.getElementById('asf-summary').textContent;
+ const price=document.getElementById('asf-price').textContent;
+
+ document.getElementById('pay-account').textContent=summary.split('·')[0];
+ document.getElementById('pay-type').textContent=summary.split('·')[1];
+ document.getElementById('pay-price').textContent=price;
+
+ document.getElementById('challenge-details').style.display='none';
+ document.getElementById('asf-payment').style.display='block';
+ window.scrollTo(0,0);
+},true);
+</script>
+ 
 </body>
 </html>
